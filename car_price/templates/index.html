@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>🚗 Car Price Predictor</h1>
+            <p>Get an instant resale value estimate</p>
+        </div>
+
+        <!-- Form -->
+        <form action="/predict" method="post">
+
+            <h2>Car Details</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Year of Purchase</label>
+                    <input type="number" name="Year" placeholder="2018" required>
+                </div>
+
+                <div class="field">
+                    <label>Present Price (₹ Lakhs)</label>
+                    <input type="number" step="0.01" name="Present_Price" placeholder="5.5" required>
+                </div>
+
+                <div class="field">
+                    <label>Kilometers Driven</label>
+                    <input type="number" name="Kms_Driven" placeholder="45000" required>
+                </div>
+
+                <div class="field">
+                    <label>Fuel Type</label>
+                    <select name="Fuel_Type" required>
+                        <option value="" disabled selected>Select fuel</option>
+                        <option value="0">Petrol</option>
+                        <option value="1">Diesel</option>
+                        <option value="2">CNG</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Transmission</label>
+                    <select name="Transmission" required>
+                        <option value="" disabled selected>Select transmission</option>
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Automatic</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Number of Owners</label>
+                    <input type="number" name="Owner" min="0" max="3" placeholder="0" required>
+                </div>
+
+                <div class="field full">
+                    <label>Seller Type</label>
+                    <select name="Seller_Type_Individual" required>
+                        <option value="1">Individual</option>
+                        <option value="0">Dealer</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">🔍 Predict Price</button>
+        </form>
+
+        <!-- Result -->
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
