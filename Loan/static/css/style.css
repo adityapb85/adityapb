@@ -1,0 +1,117 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #667eea, #764ba2);
+    color: #333;
+}
+
+/* Layout */
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Info Section */
+.info-panel {
+    flex: 1;
+    padding: 60px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-panel h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.info-panel p {
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Right Form Section */
+.form-panel {
+    flex: 1;
+    background: #f8f9fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.form-card {
+    background: #ffffff;
+    width: 85%;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Form */
+.form-card h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4e54c8;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+}
+
+.form-control:focus {
+    border-color: #4e54c8;
+    box-shadow: none;
+}
+
+/* Button */
+.btn-submit {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    color: #fff;
+    transition: transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    background: #ffffff;
+    text-align: center;
+    padding: 15px;
+    font-weight: 500;
+    color: #666;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .page-wrapper {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        text-align: center;
+        padding: 40px;
+    }
+}
