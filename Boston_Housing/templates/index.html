@@ -1,0 +1,103 @@
+{% include 'header.html' %}
+{% include 'navbar.html' %}
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+  <div class="price-card">
+
+    <h4>Boston Housing Price Estimator</h4>
+
+    <form action="/predict" method="post">
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Crime Rate (CRIM)</label>
+          <input type="number" step="0.001" name="CRIM" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Residential Land Zoned (ZN)</label>
+          <input type="number" step="0.1" name="ZN" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Industrial Proportion (INDUS)</label>
+          <input type="number" step="0.1" name="INDUS" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Charles River (CHAS)</label>
+          <select name="CHAS" class="form-select" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Nitric Oxide (NOX)</label>
+          <input type="number" step="0.001" name="NOX" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Average Rooms (RM)</label>
+          <input type="number" step="0.1" name="RM" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Age of Property (AGE)</label>
+          <input type="number" step="0.1" name="AGE" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Distance to Employment (DIS)</label>
+          <input type="number" step="0.1" name="DIS" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Accessibility to Highways (RAD)</label>
+          <input type="number" name="RAD" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Property Tax Rate (TAX)</label>
+          <input type="number" name="TAX" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Pupil-Teacher Ratio (PTRATIO)</label>
+          <input type="number" step="0.1" name="PTRATIO" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label>Black Population Index (B)</label>
+          <input type="number" step="0.1" name="B" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label>Lower Status Population % (LSTAT)</label>
+        <input type="number" step="0.1" name="LSTAT" class="form-control" required>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-success">
+          Estimate House Price
+        </button>
+      </div>
+
+    </form>
+
+    {% if prediction_text %}
+      <div class="alert alert-info text-center mt-4">
+        {{ prediction_text }}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% include 'footer.html' %}
